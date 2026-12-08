@@ -10,4 +10,3 @@ void ProcessarCelula(Jogo *jogo) {
             return;
         }
     }
-}

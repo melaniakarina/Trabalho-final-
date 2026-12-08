@@ -21,6 +21,8 @@ void Movimentar(Jogo *jogo, int dLin, int dCol) {
     // movimento válido
     (*jogo).lin = novaLin;
     (*jogo).col = novaCol;
+    (*jogo).turnos++;
+    (*jogo).energia--:
 
     strcpy((*jogo).mensagem, "Movimento realizado.");
 
@@ -48,6 +50,7 @@ void AtualizarJogo(Jogo *jogo) {
             Movimentar(jogo, 0, 1);
         }
     }
+}
 
     // tela final opção para reiniciar o jogo, tem que mudar o mapa!!!
     else if ((*jogo).tela == ESTADO_FIM) {
