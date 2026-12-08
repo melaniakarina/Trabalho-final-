@@ -22,7 +22,7 @@ void Movimentar(Jogo *jogo, int dLin, int dCol) {
     (*jogo).lin = novaLin;
     (*jogo).col = novaCol;
     (*jogo).turnos++;
-    (*jogo).energia--:
+    (*jogo).energia--;
 
     if ((*jogo).energia < 0) {
         (*jogo).energia = 0;
