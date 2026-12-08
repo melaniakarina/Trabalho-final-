@@ -1,26 +1,31 @@
 #include "jogo.h"
 
 int main() {
-    InitWindow(1000, 1000, "Jogo");
+    Jogo jogo = {0};
+
+    InitWindow(900, 600, "Jogo do trabalho final ");
     SetTargetFPS(60);
 
     SetExitKey(KEY_NULL);
 
-    Jogo jogo;
-
-    InicializarJogo(&jogo);
-
-    while (!WindowShouldClose()) {
-        AtualizarJogo(&jogo);
-        BeginDrawing();
-        ClearBackground(RAYWHITE);
-
-        if (jogo.tela == ESTADO_JOGANDO) {
-            DesenharMapa();
-        } else {
-            DesenharTelaFinal(&jogo);
+    while (!WindowShouldClose() && jogo.sair != 1) {
+        if (!EscolherMapa(&jogo)) {
+            break;
         }
-        EndDrawing();
+
+        while (!WindowShouldClose() && jogo.sair == 0) {
+            AtualizarJogo(&jogo);
+
+            BeginDrawing();
+            ClearBackground(RAYWHITE);
+
+            if (jogo.tela == ESTADO_JOGANDO) {
+                DesenharMapa(&jogo);
+            } else {
+                DesenharTelaFinal(&jogo);
+            }
+            EndDrawing();
+        }
     }
     CloseWindow();
     return 0;

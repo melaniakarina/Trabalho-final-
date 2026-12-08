@@ -24,6 +24,10 @@ void Movimentar(Jogo *jogo, int dLin, int dCol) {
     (*jogo).turnos++;
     (*jogo).energia--:
 
+    if ((*jogo).energia < 0) {
+        (*jogo).energia = 0;
+    }
+
     strcpy((*jogo).mensagem, "Movimento realizado.");
 
     ProcessarCelula(jogo);
@@ -36,7 +40,14 @@ void AtualizarJogo(Jogo *jogo) {
 
         (*jogo).tempoDecorrido += GetFrameTime();
 
-        // movimentação com teclado usando funções da raylib
+        // desistir
+        if (IsKeyPressed(KEY_Q)) {
+            (*jogo).resultado = DESISTENCIA;
+            (*jogo).tela = ESTADO_FIM;
+            return;
+        }
+
+        // movimentacao com teclado
         if (IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_W)) {
             Movimentar(jogo, -1, 0);
 
@@ -49,14 +60,14 @@ void AtualizarJogo(Jogo *jogo) {
         } else if (IsKeyPressed(KEY_RIGHT) || IsKeyPressed(KEY_D)) {
             Movimentar(jogo, 0, 1);
         }
-    }
-}
 
-    // tela final opção para reiniciar o jogo, tem que mudar o mapa!!!
-    else if ((*jogo).tela == ESTADO_FIM) {
+    // tela final
+    } else if ((*jogo).tela == ESTADO_FIM) {
         if (IsKeyPressed(KEY_R)) {
-            if (!InicializarJogo(jogo, "mapa.txt")) {
-                (*jogo).sair = 1;
-            }
+            (*jogo).sair = 2;
+
+        } else if (IsKeyPressed(KEY_Q)) {
+            (*jogo).sair = 1;
+        }
     }
 }

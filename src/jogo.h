@@ -2,6 +2,10 @@
 
 #define MAX_LINHAS 30
 #define MAX_COLUNAS 30
+#define TAM_CELULA 64
+#define PAINEL 240
+#define ENERGIA_RECUPERADA 3
+#define ENERGIA_PERDIDA 3
 
 typedef enum {
     ESTADO_JOGANDO,
@@ -19,6 +23,8 @@ typedef struct {
     int linhas;
     int colunas;
     char matriz[MAX_LINHAS][MAX_COLUNAS + 1];
+    int energiainicial;
+    int mincristais;
 } DadosMapa;
 
 typedef struct {
@@ -35,8 +41,7 @@ typedef struct {
     char mensagem[128];
 } Jogo;
 
-
-// funções do mapa
+// funçoes do mapa
 
 int InicializarJogo(Jogo *jogo, char *arquivo);
 
@@ -50,16 +55,25 @@ void AlterarCelula(Jogo *jogo, int lin, int col, char simbolo);
 
 void DesenharMapa(Jogo *jogo);
 
+// animacao de coleta de cristal
+void IniciarAnimacaoColeta(int lin, int col, float tempo);
 
-// funções do jogador, falta algumas
+
+// funçoes do jogador
 
 void AtualizarJogo(Jogo *jogo);
 
 void Movimentar(Jogo *jogo, int dLin, int dCol);
 
 
-// falta adicionar outras funções de eventos
+// funçoes de evento
 
 void ProcessarCelula(Jogo *jogo);
 
 void DesenharTelaFinal(Jogo *jogo);
+
+
+// funçao do menu (menu.c)
+// campo sair: 0 = jogando, 1 = fechar o programa, 2 = voltar ao menu
+
+int EscolherMapa(Jogo *jogo);
