@@ -1,3 +1,5 @@
+#ifndef JOGO_H
+#define JOGO_H
 #include "raylib.h"
 
 #define MAX_LINHAS 30
@@ -77,3 +79,5 @@ void DesenharTelaFinal(Jogo *jogo);
 // campo sair: 0 = jogando, 1 = fechar o programa, 2 = voltar ao menu
 
 int EscolherMapa(Jogo *jogo);
+
+#endif

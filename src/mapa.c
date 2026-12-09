@@ -99,18 +99,37 @@ void AlterarCelula(Jogo *jogo, int lin, int col, char simbolo) {
 }
 
 int ValidarMapa(Jogo *jogo) {
-    int qtdP = 0, qtdS = 0, qtdC = 0;
+    int qtdP = 0;
+    int qtdS = 0;
 
-    for (int i = 0; i < (*jogo).mapa.linhas; i++) {
-        for (int j = 0; j < (*jogo).mapa.colunas; j++) {
-            switch ((*jogo).mapa.matriz[i][j]) {
-                case 'P': qtdP++; break;
-                case 'S': qtdS++; break;
-                case 'C': qtdC++; break;
-                default: break;
+    for (int i = 0; i < jogo->mapa.linhas; i++) {
+        for (int j = 0; j < jogo->mapa.colunas; j++) {
+            char simbolo = jogo->mapa.matriz[i][j];
+
+            if (!SimboloValido(simbolo)) {
+                printf("Erro: simbolo invalido na linha %d, coluna %d.\n",
+                       i + 1, j + 1);
+                return 0;
+            }
+
+            if (simbolo == 'P') {
+                qtdP++;
+            } else if (simbolo == 'S') {
+                qtdS++;
             }
         }
     }
+
+    if (qtdP != 1) {
+        printf("Erro: o mapa deve possuir exatamente um P.\n");
+        return 0;
+    }
+
+    if (qtdS != 1) {
+        printf("Erro: o mapa deve possuir exatamente um S.\n");
+        return 0;
+    }
+
     return 1;
 }
 
@@ -169,6 +188,11 @@ int CarregarMapa(Jogo *jogo, char *arquivo) {
         // tira \n e \r
         size_t tam = strcspn(linhaTexto, "\r\n");
         linhaTexto[tam] = '\0';
+        if (tam != (size_t)(*jogo).mapa.colunas) {
+            printf("Erro: tamanho incorreto na linha %d.\n", i + 1);
+            fclose(fp);
+            return 0;
+        }
 
         for (int j = 0; j < (*jogo).mapa.colunas; j++) {
             if (!SimboloValido(linhaTexto[j])) {
@@ -217,9 +241,25 @@ int InicializarJogo(Jogo *jogo, char *arquivo) {
     strcpy((*jogo).mensagem, "Colete os cristais e alcance a saida!");
     coletaInicio = -100.0f;   // sem animacao no inicio da partida
 
-    // janela do tamanho do mapa + painel lateral
-    SetWindowSize((*jogo).mapa.colunas * TAM_CELULA + PAINEL,
-                  (*jogo).mapa.linhas * TAM_CELULA);
+    // verifica se o mapa cabe na tela
+    int larguraNecessaria =
+        (*jogo).mapa.colunas * TAM_CELULA + PAINEL;
+
+    int alturaNecessaria =
+        (*jogo).mapa.linhas * TAM_CELULA;
+
+    int larguraTela = GetMonitorWidth(GetCurrentMonitor());
+    int alturaTela = GetMonitorHeight(GetCurrentMonitor());
+
+    if (larguraNecessaria > larguraTela ||
+        alturaNecessaria > alturaTela) {
+
+        printf("Erro: resolucao da tela insuficiente para este mapa.\n");
+        return 0;
+    }
+
+    // ajusta a janela ao tamanho do mapa
+    SetWindowSize(larguraNecessaria, alturaNecessaria);
 
     return 1;
 }
