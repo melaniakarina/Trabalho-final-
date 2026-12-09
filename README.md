@@ -69,8 +69,8 @@ Formato do arquivo:
 | --- | --- | --- |
 | main.c | Cria a janela e repete menu, partida e tela final | Melania |
 | menu.c | Lista os ".tSxt" da pasta "mapas", ordena e carrega o mapa escolhido | Melania |
-| mapa.c | Lê e valida o arquivo, desenha o mapa, o personagem, a animação e o painel | Melania e Sabrina |
-| jogador.c | Lê o teclado, move o personagem e controla o tempo e os estados da partida | Melania |
+| mapa.c | Lê e valida o arquivo, desenha o mapa, o personagem, a animação e o painel | Melania |
+| jogador.c | Lê o teclado, move o personagem e controla o tempo e os estados da partida | Melania e Sabrina |
 | eventos.c | Aplica o efeito de cada casa, decide vitória e derrota e desenha a tela final | Sabrina |
 | jogo.h | Tipos, constantes e protótipos compartilhados | Melania e Sabrina |
  
@@ -104,9 +104,8 @@ Foram realizados testes para verificar as principais funcionalidades do jogo, in
 | **Teste** | **Comportamento** | **Resultado** |
 | --- | --- | --- |
 | Carregamento do mapa | Mapa do arquivo aparece corretamente na tela | Aprovado |
-| Arquivo ausente| Mensagem clara; programa encerra sem travar; terminal normal | Aprovado |
+| Arquivo ausente | Mensagem clara; programa encerra sem travar; terminal normal | Aprovado |
 | Arquivo malformado | Mensagem clara; programa encerra sem travar | Aprovado |
-| Tela pequena (ncurses) | Mensagem clara com o tamanho necessário; programa encerra sem travar | Aprovado |
 | Limite | Posição, energia e turnos não mudam; mensagem aparece | Aprovado |
 | Coleta | Posição, energia e turnos não mudam; mensagem aparece | Aprovado |
 | Evento positivo | Cristais aumentam; casa vira . | Aprovado |
