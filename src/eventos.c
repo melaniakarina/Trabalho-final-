@@ -52,6 +52,7 @@ void ProcessarCelula(Jogo *jogo) {
                     strcpy((*jogo).mensagem, "Evento E: Ativado, movimento diagonal!");
 
                     ProcessarCelula(jogo);
+                    return;
 
                 } else {
                     strcpy((*jogo).mensagem, "Evento E: movimento diagonal bloqueado por obstaculo.");

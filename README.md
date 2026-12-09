@@ -19,7 +19,6 @@ Test-Path C:\raylib\w64devkit\bin\gcc.exe
 
 $env:Path = "C:\raylib\w64devkit\bin;" + $env:Path
 
-
 gcc -std=c11 -Wall -Wextra src/main.c src/mapa.c src/jogador.c src/eventos.c src/menu.c -o Jogo.exe -I C:/raylib/raylib/src -L C:/raylib/raylib/src -lraylib -lopengl32 -lgdi32 -lwinmm
 
 .\Jogo.exe
@@ -29,7 +28,7 @@ gcc -std=c11 -Wall -Wextra src/main.c src/mapa.c src/jogador.c src/eventos.c src
 
 Ao abrir, o jogo mostra o menu com os mapas que estão na pasta mapas.
 
-*Menu:* setas escolhem o mapa, Enter joga, R atualiza a lista, Q sai
+*Menu:* setas escolhem o mapa, Enter joga, Q sai
 
 *Partida:* setas ou WASD andam, Q desiste
 
@@ -64,19 +63,20 @@ Formato do arquivo:
 - O programa precisa ser executado da pasta raiz, onde está a pasta "mapas".
   
 
-## divisão de responsabilidades
+## Divisão de responsabilidades
+| Arquivo | Atividade | Responsável/Responsáveis |
+| --- | --- | --- |
+| main.c | cria a janela e repete menu, partida e tela final | Melania
 
-| main.c | cria a janela e repete menu, partida e tela final - Melania
+| menu.c | lista os ".txt" da pasta "mapas", ordena e carrega o mapa escolhido | Melania
 
-| menu.c | lista os ".txt" da pasta "mapas", ordena e carrega o mapa escolhido - Melania
+| mapa.c | lê e valida o arquivo, desenha o mapa, o personagem, a animação e o painel | Melania e Sabrina
 
-| mapa.c | lê e valida o arquivo, desenha o mapa, o personagem, a animação e o painel - Melania
+| jogador.c | lê o teclado, move o personagem e controla o tempo e os estados da partida | Melania
 
-| jogador.c | lê o teclado, move o personagem e controla o tempo e os estados da partida - Melania
+| eventos.c | aplica o efeito de cada casa, decide vitória e derrota e desenha a tela final | Sabrina
 
-| eventos.c | aplica o efeito de cada casa, decide vitória e derrota e desenha a tela final - Sabrina
-
-| jogo.h | tipos, constantes e protótipos compartilhados - As duas
+| jogo.h | tipos, constantes e protótipos compartilhados | Melania e Sabrina
 
  
 ## Extensões
@@ -85,8 +85,6 @@ Formato do arquivo:
 - personagem desenhado com formas do Raylib, com animação ao coletar cristal (corpo estica, boca abre e aparece "+1")
 - cronômetro no formato mm:ss, no painel e na tela final
 - mensagens de feedback na tela para cada ação
- 
-## Limitações conhecidas
 
 ## Eventos
 
@@ -108,20 +106,23 @@ Todos os eventos são desativados após sua utilização (a casa é transformada
 
 Foram realizados testes para verificar as principais funcionalidades do jogo, incluindo movimentação, eventos, condições de encerramento e validação de movimentos.
 
-| **Teste** | **Comportamento** |
-| --- | --- |
-| Coleta de cristal | Incrementa a quantidade de cristais em 1 e libera a casa. |
-| Evento R | Recupera 3 unidades de energia e libera a casa. |
-| Evento A | Desconta 3 unidades de energia e libera a casa. |
-| Evento E antes de 30 segundos | Impede a movimentação e consome o evento. |
-| Evento E após 30 segundos | Realiza a movimentação diagonal para baixo e para a direita. |
-| Evento E com diagonal bloqueada | Impede a movimentação e consome o evento. |
-| Movimento contra obstáculo | Impede o movimento sem descontar energia ou incrementar turnos. |
-| Movimento fora dos limites | Impede o movimento sem descontar energia ou incrementar turnos. |
-| Vitória | Encerra a partida quando o jogador alcança a saída com cristais suficientes. |
-| Saída sem cristais suficientes | Informa a quantidade mínima de cristais exigida. |
-| Derrota | Encerra a partida quando a energia chega a zero. |
-| Desistência | Encerra a partida ao pressionar Q. |
+| **Teste** | **Comportamento** | **Resultado** |
+| --- | --- | --- |
+| Carregamento do mapa | Mapa do arquivo aparece corretamente na tela | Aprovado |
+| Arquivo ausente| Mensagem clara; programa encerra sem travar; terminal normal | Aprovado |
+| Arquivo malformado | Mensagem clara; programa encerra sem travar | Aprovado |
+| Tela pequena (ncurses) | Mensagem clara com o tamanho necessário; programa encerra sem travar | Aprovado |
+| Limite | Posição, energia e turnos não mudam; mensagem aparece | Aprovado |
+| Coleta | Posição, energia e turnos não mudam; mensagem aparece | Aprovado |
+| Evento positivo | Cristais aumentam; casa vira . | Aprovado |
+| Evento negativo | Energia aumenta conforme a regra documentada; mensagem aparece | Aprovado |
+| Evento consumido | Nenhum efeito novo | Aprovado |
+| Saída sem requisito | Partida continua; mínimo de cristais é informado | Aprovado |
+| Vitória | Tela de fim mostra vitória | Aprovado |
+| Derrota | Tela de fim mostra derrota | Aprovado |
+| Desistência | Tela de fim mostra desistência | Aprovado |
+| Jogar novamente | Nova partida com mapa, energia, cristais, turnos e posição reiniciados | Aprovado |
+| Sair | Programa encerra; terminal ou janela fecha normalmente | Aprovado |
 
 Os resultados foram registrados após a execução dos testes nos mapas disponibilizados e foram todos aprovados.
 
