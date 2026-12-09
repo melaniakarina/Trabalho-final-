@@ -109,7 +109,7 @@ Todos os eventos são desativados após sua utilização (a casa é transformada
 Foram realizados testes para verificar as principais funcionalidades do jogo, incluindo movimentação, eventos, condições de encerramento e validação de movimentos.
 
 | **Teste** | **Comportamento** |
-| --- | --- | --- |
+| --- | --- |
 | Coleta de cristal | Incrementa a quantidade de cristais em 1 e libera a casa. |
 | Evento R | Recupera 3 unidades de energia e libera a casa. |
 | Evento A | Desconta 3 unidades de energia e libera a casa. |
