@@ -2,6 +2,9 @@
 #include <stdio.h>
 #include <string.h>
 
+//Tempo mínimo necessario para disponibilidade do evento E
+#define TEMPO_EVENTO_E 30.0f
+
 void ProcessarCelula(Jogo *jogo) {
 
     char celula = ObterCelula(jogo, (*jogo).lin, (*jogo).col);
@@ -28,6 +31,39 @@ void ProcessarCelula(Jogo *jogo) {
         AlterarCelula(jogo, (*jogo).lin, (*jogo).col, '.');
         strcpy((*jogo).mensagem, "Armadilha! -3 de energia.");
 
+    } else if (celula == 'E') {
+
+        // verifica se o evento ja esta disponivel
+        if ((*jogo).tempoDecorrido >= TEMPO_EVENTO_E) {
+
+            AlterarCelula(jogo, (*jogo).lin, (*jogo).col, '.');
+
+            // calcula a posicao diagonal (baixo e direita)
+            int novaLin = (*jogo).lin + 1;
+            int novaCol = (*jogo).col + 1;
+
+            if (novaLin < (*jogo).mapa.linhas && novaCol < (*jogo).mapa.colunas) {
+
+                if (ObterCelula(jogo, novaLin, novaCol) != '#') {
+
+                    (*jogo).lin = novaLin;
+                    (*jogo).col = novaCol;
+
+                    strcpy((*jogo).mensagem, "Evento E: Ativado, movimento diagonal!");
+
+                    ProcessarCelula(jogo);
+
+                } else {
+                    strcpy((*jogo).mensagem, "Evento E: movimento diagonal bloqueado por obstaculo.");
+                }
+
+            } else {
+                strcpy((*jogo).mensagem, "Evento E: movimento diagonal fora dos limites!");
+            }
+
+        } else {
+            strcpy((*jogo).mensagem, "Evento E ainda indisponivel! Aguarde 30 segundos.");
+        }
     } else if (celula == 'S') {
         // saida
         if ((*jogo).cristais >= (*jogo).mapa.mincristais) {
