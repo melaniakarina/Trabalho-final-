@@ -64,20 +64,15 @@ Formato do arquivo:
   
 
 ## Divisão de responsabilidades
+
 | Arquivo | Atividade | Responsável/Responsáveis |
 | --- | --- | --- |
 | main.c | cria a janela e repete menu, partida e tela final | Melania
-
 | menu.c | lista os ".txt" da pasta "mapas", ordena e carrega o mapa escolhido | Melania
-
 | mapa.c | lê e valida o arquivo, desenha o mapa, o personagem, a animação e o painel | Melania e Sabrina
-
 | jogador.c | lê o teclado, move o personagem e controla o tempo e os estados da partida | Melania
-
 | eventos.c | aplica o efeito de cada casa, decide vitória e derrota e desenha a tela final | Sabrina
-
 | jogo.h | tipos, constantes e protótipos compartilhados | Melania e Sabrina
-
  
 ## Extensões
  
