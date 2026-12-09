@@ -4,7 +4,7 @@ Trabalho final da disciplina de Algoritmos e Programação
 
 Melânia Karina Boscheto - cartão: 00600501
 
-Sabrina Hahn Melo - cartão: 619699
+Sabrina Hahn Melo - cartão: 00619699
 
 # Interface escolhida : Raylib
 
