@@ -90,6 +90,41 @@ Formato do arquivo:
 
 ## Eventos
 
+O jogo possui três eventos que podem ser encontrados durante a exploração do mapa:
+
+- **Recuperação (R)**: aumenta a energia do jogador em 3 unidades.
+
+- **Armadilha (A)**: reduz a energia do jogador em 3 unidades. Caso a energia fique negativa, seu valor é ajustado para zero.
+
+- **Evento Extra (E)**: quando disponível*, movimenta automaticamente o jogador uma casa na diagonal, para baixo e para a direita. A movimentação ocorre somente se a posição de destino estiver dentro dos limites do mapa e não for um obstáculo.
+
+Além dos eventos, existem **Cristais (C)**, que são coletados quando o jogador passa pela casa.
+
+Todos os eventos são desativados após sua utilização (a casa é transformada em caminho livre ".").
+
+*Disponibilidade do evento E: o evento extra fica disponível após 30 segundos do início da partida. Caso o jogador entre na casa E antes desse período, o evento não será ativado e a casa permanecerá disponível para uma tentativa posterior. Após os 30 segundos, ao entrar novamente na casa, o jogador será deslocado automaticamente uma posição para baixo e uma para a direita, desde que a posição de destino seja válida. Caso exista um obstáculo ou a posição esteja fora dos limites do mapa, o deslocamento não será realizado. O evento será consumido mesmo quando o deslocamento estiver bloqueado.
+
+## Testes realizados
+
+Foram realizados testes para verificar as principais funcionalidades do jogo, incluindo movimentação, eventos, condições de encerramento e validação de movimentos.
+
+| **Teste** | **Comportamento** |
+| Coleta de cristal | Incrementa a quantidade de cristais em 1 e libera a casa. |
+| Evento R | Recupera 3 unidades de energia e libera a casa. |
+| Evento A | Desconta 3 unidades de energia e libera a casa. |
+| Evento E antes de 30 segundos | Impede a movimentação e consome o evento. |
+| Evento E após 30 segundos | Realiza a movimentação diagonal para baixo e para a direita. |
+| Evento E com diagonal bloqueada | Impede a movimentação e consome o evento. |
+| Movimento contra obstáculo | Impede o movimento sem descontar energia ou incrementar turnos. |
+| Movimento fora dos limites | Impede o movimento sem descontar energia ou incrementar turnos. |
+| Vitória | Encerra a partida quando o jogador alcança a saída com cristais suficientes. |
+| Saída sem cristais suficientes | Informa a quantidade mínima de cristais exigida. |
+| Derrota | Encerra a partida quando a energia chega a zero. |
+| Desistência | Encerra a partida ao pressionar Q. |
+
+Os resultados foram registrados após a execução dos testes nos mapas disponibilizados e foram todos aprovados.
+
+
 ## Caminhos para a vitoria
 
 Em ambos os mapas a energia inicial é 35 e o mínimo é 3 cristais. As linhas e colunas abaixo são contadas a
